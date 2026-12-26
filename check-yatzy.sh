@@ -80,7 +80,21 @@ case ${1:-proof} in
         exit 1
       fi
     done
-    echo 'End-to-end proof passed.'  ;;
+    echo 'End-to-end proof passed.'
+    if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+      {
+        echo '## Full end-to-end proof passed'
+        echo
+        echo 'Both exact integer evaluations agreed. Lean checked the optimal strategy, numerical interval, rounding and axiom dependencies.'
+        echo
+        echo '**Optimal expected score rounded to six decimal places** 248.439989'
+        echo
+        echo '```text'
+        echo "$version"
+        cat audit.log
+        echo '```'
+      } >> "$GITHUB_STEP_SUMMARY"
+    fi ;;
   checks) echo 'Structural proof passed. Numerical comparison and final theorem skipped.' ;;
   *) echo 'Usage: check-yatzy.sh [proof|checks|fraction]' >&2; exit 2 ;;
 esac

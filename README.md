@@ -68,3 +68,7 @@ Record the full commit ID alongside the checksum. On Linux, `sha256sum` works in
 Lean's `native_decide` trusts the native compiler and runtime in addition to the proof kernel. The verifier checks the dependencies of the final result against an explicit list of four axioms. See [VERIFY.md](VERIFY.md) for details. The proof covers the stated Lean game and the optimal starting value. It makes no claim about neural players or external solvers.
 
 AI assistance was used extensively to develop the Lean proofs, build scripts and documentation. Independent review of the definitions and reproduction of the calculation are welcome.
+
+## License
+
+[MIT License](LICENSE) © 2026 Adam Gustavsson.
