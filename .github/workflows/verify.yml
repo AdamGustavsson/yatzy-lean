@@ -1,0 +1,32 @@
+name: Verify Yatzy
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verification depth
+        required: true
+        default: proof
+        type: choice
+        options:
+          - proof
+          - checks
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify the selected commit from source
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          git rev-parse HEAD
+          uname -sm
+          export LEAN_JOBS="$(nproc)"
+          ./verify "$MODE"

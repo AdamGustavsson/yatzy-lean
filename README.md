@@ -10,7 +10,7 @@ This is the expected final score in solitaire, with five independent fair dice a
 
 ## Verify from a clean checkout
 
-On macOS or Linux, including Ubuntu under WSL, run the following with GitHub access to the repository.
+On macOS or Linux, including Ubuntu under WSL, run the following. No GitHub account is required.
 
 ```sh
 git clone https://github.com/AdamGustavsson/yatzy-lean.git
@@ -18,7 +18,7 @@ cd yatzy-lean
 ./verify
 ```
 
-If you downloaded the source ZIP, open a terminal in the extracted folder and run `sh verify`. If your extractor drops executable permissions, first run `chmod +x check-yatzy.sh verify`.
+If you downloaded the [source ZIP](https://github.com/AdamGustavsson/yatzy-lean/archive/refs/heads/main.zip), open a terminal in the extracted folder and run `sh verify`. If your extractor drops executable permissions, first run `chmod +x check-yatzy.sh verify`.
 
 The verifier uses [Lean 4.19.0](lean-toolchain) and its standard library. With no Lean on PATH, it downloads a SHA-256 checked Elan installer and the pinned Lean release into a temporary directory. This needs internet access, curl, tar, sha256sum or shasum, and a few GB of free space. On macOS, install the Command Line Tools if the linker asks for them. The bootstrap supports x86-64 and ARM64 macOS and glibc Linux.
 
@@ -31,6 +31,22 @@ A complete run exits with status zero and prints
 ```text
 End-to-end proof passed.
 ```
+
+### Run on GitHub
+
+Browse the [public verification runs](https://github.com/AdamGustavsson/yatzy-lean/actions/workflows/verify.yml). With write access, open **Actions → Verify Yatzy → Run workflow**, select a branch or tag and keep the default `proof` mode. The [workflow](.github/workflows/verify.yml) runs on demand on Ubuntu. Its log shows the exact commit ID and Lean output. It consumes GitHub Actions minutes when invoked.
+
+### Share a fixed revision
+
+For a reproducible review, send a source archive and its checksum. This keeps Git history and credentials out of the archive. From a clean checkout, run
+
+```sh
+git rev-parse HEAD
+git archive --format=zip --prefix=yatzy-lean/ -o ../yatzy-lean.zip HEAD
+shasum -a 256 ../yatzy-lean.zip
+```
+
+Record the full commit ID alongside the checksum. On Linux, `sha256sum` works in place of `shasum -a 256`.
 
 ## What to inspect
 
