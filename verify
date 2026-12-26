@@ -1,0 +1,42 @@
+#!/bin/sh
+# Use an existing toolchain when available. Otherwise install into a fresh
+# temporary directory without editing shell profiles or global defaults.
+set -eu
+cd "$(dirname "$0")"
+case ${1:-proof} in
+  proof|checks|fraction) ;;
+  *) echo 'Usage: ./verify [proof|checks|fraction]' >&2; exit 2 ;;
+esac
+if command -v lean >/dev/null && command -v leanc >/dev/null; then
+  exec ./check-yatzy.sh "$@"
+fi
+case "$(uname -s)-$(uname -m)" in
+  Darwin-arm64)
+    target=aarch64-apple-darwin
+    digest=168e74a381e01c4d6d322f04dc72ab08fec416cbfb3aaa7805f209231f61acf6 ;;
+  Darwin-x86_64)
+    target=x86_64-apple-darwin
+    digest=bc2d0b6e303237480fe03080469f758748775a3f84d84c979e6ecce0517f425e ;;
+  Linux-aarch64)
+    target=aarch64-unknown-linux-gnu
+    digest=bcbd317af7c5b6a14c55cbaa601045f4bd2513ec36ae38cc0764bd894e270695 ;;
+  Linux-x86_64)
+    target=x86_64-unknown-linux-gnu
+    digest=797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 ;;
+  *) echo 'Install Lean 4.19.0 and run ./check-yatzy.sh directly.' >&2; exit 1 ;;
+esac
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export ELAN_HOME="$tmp/elan"
+echo "Installing Elan 4.5.0 and $(cat lean-toolchain) temporarily"
+curl -fsSL --retry 3 "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-$target.tar.gz" -o "$tmp/elan.tar.gz"
+if command -v sha256sum >/dev/null; then
+  echo "$digest  $tmp/elan.tar.gz" | sha256sum -c -
+else
+  echo "$digest  $tmp/elan.tar.gz" | shasum -a 256 -c -
+fi
+tar -xzf "$tmp/elan.tar.gz" -C "$tmp" elan-init
+"$tmp/elan-init" -y --no-modify-path --default-toolchain none
+export PATH="$ELAN_HOME/bin:$PATH"
+elan toolchain install "$(cat lean-toolchain)"
+./check-yatzy.sh "$@"
