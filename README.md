@@ -8,6 +8,22 @@
 
 This is the expected final score in solitaire, with five independent fair dice and all 32 ways of holding individual dice. See the [rules](RULES.md), the [final theorem](EndToEnd.lean) and the [proof guide](PROOF.md).
 
+**[Full GitHub Actions proof passed](https://github.com/AdamGustavsson/yatzy-lean/actions/runs/51949636416)** on [commit 6793377](https://github.com/AdamGustavsson/yatzy-lean/tree/6793377ce7ceae650872068f6a5bba6f6b13e632) in 9 minutes 47 seconds. The Ubuntu x86-64 runner used Lean 4.19.0, compared both full integer scores and checked the final axiom list. The public run page shows the status. GitHub may require sign-in for detailed logs.
+
+<details>
+<summary>Verification log excerpt</summary>
+
+```text
+Evaluating both 15-turn integer masses
+…
+'Yatzy.Exact.end_to_end' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Yatzy.Exact.optimal_interval' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Yatzy.Exact.equivalence' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+End-to-end proof passed.
+```
+
+</details>
+
 ## Verify from a clean checkout
 
 On macOS or Linux, including Ubuntu under WSL, run the following. No GitHub account is required.
